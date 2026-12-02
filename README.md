@@ -19,6 +19,7 @@ app/page.tsx         página (Server Component, revalida a cada 5 min)
 app/components.tsx   tabela, cards de divisão e chaveamento
 lib/sleeper.ts       chamadas à API do Sleeper
 lib/standings.ts     cálculo de record de divisão, seeds e chaveamento
+lib/simulation.ts    probabilidades (Monte Carlo) e classificado/eliminado (enumeração exata)
 lib/config.ts        ID da liga, nomes das divisões, semanas de divisão
 ```
 

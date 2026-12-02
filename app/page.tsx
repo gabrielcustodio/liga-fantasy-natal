@@ -1,4 +1,5 @@
 import { fetchLeagueData } from "@/lib/sleeper";
+import { computeOdds } from "@/lib/simulation";
 import { buildStandings } from "@/lib/standings";
 import { Bracket, DivisionCard, SeedsTable } from "./components";
 
@@ -8,6 +9,7 @@ export const revalidate = 300;
 export default async function Page() {
   const data = await fetchLeagueData();
   const st = buildStandings(data);
+  const odds = computeOdds(data, st);
 
   const updatedAt = new Date().toLocaleString("pt-BR", {
     timeZone: "America/Sao_Paulo",
@@ -51,7 +53,7 @@ export default async function Page() {
           <h2>Classificação geral</h2>
           <span className="muted">Linha destacada = corte dos playoffs ({st.playoffTeams} times)</span>
         </div>
-        <SeedsTable seeds={st.seeds} playoffTeams={st.playoffTeams} />
+        <SeedsTable seeds={st.seeds} playoffTeams={st.playoffTeams} odds={odds} />
       </section>
 
       <section>
@@ -60,7 +62,7 @@ export default async function Page() {
         </div>
         <div className="divisions">
           {st.divisions.map((d) => (
-            <DivisionCard key={d.id} name={d.name} teams={d.teams} />
+            <DivisionCard key={d.id} name={d.name} teams={d.teams} odds={odds} />
           ))}
         </div>
       </section>
@@ -90,6 +92,25 @@ export default async function Page() {
           record. Os mesmos critérios definem o campeão de cada divisão.
         </p>
       </section>
+
+      {!st.regularSeasonDone && (
+        <section className="card rules">
+          <h2>Como as probabilidades são calculadas</h2>
+          <p className="small">
+            As semanas restantes da temporada regular são simuladas 10 mil vezes. O placar de cada time é sorteado a
+            partir da média e da variação dos pontos que ele fez na temporada, e em cada simulação são aplicados os
+            critérios de seed acima. Passe o mouse sobre a % de playoffs para ver a distribuição de seeds.
+          </p>
+          <p className="small">
+            <span className="clinch clinch-in">Classificado</span> e <span className="clinch clinch-out">Eliminado</span>{" "}
+            são certezas matemáticas: todas as combinações possíveis de resultados dos jogos restantes foram verificadas,
+            considerando o pior (ou o melhor) caso no desempate por pontos.
+          </p>
+          <p className="muted small">
+            O modelo não considera lesões, bye weeks ou projeções de jogadores; a semana em andamento é simulada inteira.
+          </p>
+        </section>
+      )}
 
       <footer className="footer muted small">
         Dados da API pública do Sleeper · atualizado em {updatedAt} (atualiza a cada 5 min)

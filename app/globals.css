@@ -29,7 +29,7 @@ body {
 }
 
 .container {
-  max-width: 1180px;
+  max-width: 1360px;
   margin: 0 auto;
   padding: 28px 18px 48px;
 }
@@ -166,7 +166,10 @@ section {
   font-size: 1.05rem;
 }
 .table tr.row-out td {
-  opacity: 0.62;
+  color: var(--muted);
+}
+.table tr.row-out .avatar {
+  opacity: 0.6;
 }
 .table tr.cutline td {
   border-bottom: 2px dashed var(--accent);
@@ -404,4 +407,67 @@ section {
 .footer {
   text-align: center;
   margin-top: 24px;
+}
+
+/* ---------- Probabilidades e badges ---------- */
+.team-name-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.clinch {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.clinch-in {
+  background: rgba(72, 187, 120, 0.18);
+  color: var(--win);
+  border: 1px solid rgba(72, 187, 120, 0.45);
+}
+.clinch-out {
+  background: rgba(245, 101, 101, 0.16);
+  color: var(--live);
+  border: 1px solid rgba(245, 101, 101, 0.45);
+}
+.prob {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.prob[title] {
+  cursor: help;
+}
+.prob-bar {
+  width: 36px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--card-2);
+  overflow: hidden;
+}
+.prob-bar > span {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+.prob-high {
+  color: var(--win);
+}
+.prob-mid {
+  color: var(--champ);
+}
+.prob-low {
+  color: #f6ad55;
+}
+.prob-zero {
+  color: var(--muted);
 }
